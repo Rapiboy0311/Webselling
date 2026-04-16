@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business Website</title>
+  <link rel="stylesheet" href="CSS/home.css">
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="admin/admin.html">Admin</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1 id="homeText">Welcome to Our Business!</h1>
+    <p>Providing the best products and services to our valued customers.</p>
+    <button onclick="alert('Shop Now coming soon!')">Shop Now</button>
+  </section>
+
+  <!-- Features / Highlights -->
+  <section class="features">
+    <div class="feature">
+      <h2>Quality Products</h2>
+      <p>We offer top-notch products that meet all your needs.</p>
+    </div>
+    <div class="feature">
+      <h2>Fast Delivery</h2>
+      <p>Get your orders delivered quickly and safely.</p>
+    </div>
+    <div class="feature">
+      <h2>Customer Support</h2>
+      <p>We are here to assist you 24/7 with any questions.</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 My Business. All rights reserved.</p>
+  </footer>
+
+  <!-- Optional JS -->
+  <script src="script/main.js"></script>
+  <script>
+    // Example: Load dynamic content from server
+    async function loadContent() {
+      try {
+        const res = await fetch('/api/content');
+        const data = await res.json();
+        document.getElementById('homeText').textContent = data.homeText;
+      } catch (err) {
+        console.error('Failed to load content');
+      }
+    }
+
+    loadContent();
+  </script>
+</body>
+</html>

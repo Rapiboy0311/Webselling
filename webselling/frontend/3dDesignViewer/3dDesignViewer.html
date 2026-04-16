@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>3D Viewer</title>
+</head>
+<body>
+
+<h2>3D Preview</h2>
+<canvas id="viewer"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.152.2/examples/js/loaders/STLLoader.js"></script>
+
+<script>
+const urlParams = new URLSearchParams(window.location.search);
+const model = urlParams.get('model');
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(75, 1, 0.1, 1000);
+
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("viewer") });
+renderer.setSize(400, 400);
+
+const light = new THREE.DirectionalLight(0xffffff, 1);
+scene.add(light);
+
+const loader = new THREE.STLLoader();
+loader.load('/models/' + model, function (geometry) {
+
+    const material = new THREE.MeshStandardMaterial({ color: 0x0077ff });
+    const mesh = new THREE.Mesh(geometry, material);
+    scene.add(mesh);
+
+    camera.position.z = 100;
+
+    function animate() {
+        requestAnimationFrame(animate);
+        mesh.rotation.y += 0.01;
+        renderer.render(scene, camera);
+    }
+
+    animate();
+});
+</script>
+
+</body>
+</html>
