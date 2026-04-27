@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Panel</title>
+</head>
+
+<body>
+
+<h2>Admin Panel</h2>
+
+<!-- HOME TEXT -->
+<form action="/api/save-home-text" method="POST">
+    <label>Home Text:</label><br>
+    <textarea name="content" rows="4" required></textarea><br><br>
+    <button type="submit">Save Home Text</button>
+</form>
+
+<hr>
+
+<!-- ADD PRODUCT -->
+<h3>Add Product</h3>
+<form action="/add-product" method="POST" enctype="multipart/form-data">
+
+    <label>Product Name:</label><br>
+    <input type="text" name="name" required><br><br>
+
+    <label>Price:</label><br>
+    <input type="number" name="price" step="0.01" required><br><br>
+
+    <label>Description:</label><br>
+    <textarea name="description" required></textarea><br><br>
+
+    <label>Product Image:</label><br>
+    <input type="file" name="image" accept="image/*" required><br><br>
+
+    <label>Demo Link:</label><br>
+    <input name="demo_link"><br><br>
+
+    <label>Download Link:</label><br>
+    <input name="download_link"><br><br>
+
+    <button type="submit">Add Product</button>
+</form>
+
+<hr>
+
+<!-- UPLOAD EXCEL -->
+<h3>Upload Products (Excel)</h3>
+<form action="/api/import-products" method="POST" enctype="multipart/form-data">
+    <input type="file" name="file" required><br><br>
+    <button type="submit">Upload</button>
+</form>
+
+<hr>
+
+<!-- PRODUCTS -->
+<h2>Products</h2>
+<button onclick="loadProducts()">Load Products</button>
+
+<table border="1" cellpadding="5">
+<thead>
+<tr>
+    <th>Name</th>
+    <th>Price</th>
+    <th>Description</th>
+    <th>Image</th>
+    <th>Demo</th>
+    <th>Download</th>
+</tr>
+</thead>
+
+<tbody id="productTable"></tbody>
+</table>
+
+<script>
+function loadProducts() {
+    fetch('/products')
+    .then(res => res.json())
+    .then(data => {
+        const table = document.getElementById('productTable');
+        table.innerHTML = '';
+
+        data.forEach(p => {
+            table.innerHTML += `
+            <tr>
+                <td>${p.name}</td>
+                <td>${p.price}</td>
+                <td>${p.description}</td>
+                <td><img src="/uploads/${p.image}" width="80"></td>
+                <td><a href="${p.demo_link}" target="_blank">View</a></td>
+                <td><a href="${p.download_link}" target="_blank">Download</a></td>
+            </tr>
+            `;
+        });
+    });
+}
+</script>
+
+</body>
+</html>
+```
